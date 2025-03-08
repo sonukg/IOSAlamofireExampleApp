@@ -112,6 +112,7 @@
 			);
 			name = IOSAlamofireExampleApp;
 			packageProductDependencies = (
+				413F29252D7CC92100440BDA /* Alamofire */,
 			);
 			productName = IOSAlamofireExampleApp;
 			productReference = 413F28EC2D7CBC0C00440BDA /* IOSAlamofireExampleApp.app */;
@@ -195,6 +196,9 @@
 			);
 			mainGroup = 413F28E32D7CBC0C00440BDA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				413F29192D7CC0DA00440BDA /* XCRemoteSwiftPackageReference "Alamofire" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 413F28ED2D7CBC0C00440BDA /* Products */;
 			projectDirPath = "";
@@ -558,6 +562,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		413F29192D7CC0DA00440BDA /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.10.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		413F29252D7CC92100440BDA /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 413F29192D7CC0DA00440BDA /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 413F28E42D7CBC0C00440BDA /* Project object */;
 }

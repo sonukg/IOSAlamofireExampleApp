@@ -5,19 +5,37 @@ struct UserListView: View {
     
     var body: some View {
         NavigationView {
-            List(viewModel.users) { user in
-                NavigationLink(destination: UserDetailView(user: user)) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("\(user.name.firstname) \(user.name.lastname)")
-                            .font(.headline)
-                        Text(user.username)
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
-                        Text(user.email)
-                            .font(.subheadline)
-                            .foregroundColor(.blue)
+            Group {
+                if viewModel.isLoading {
+                    ProgressView("Loading users...")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if let error = viewModel.errorMessage {
+                    VStack {
+                        Text(error)
+                            .foregroundColor(.red)
+                            .multilineTextAlignment(.center)
+                        Button("Retry") {
+                            viewModel.fetchUsers()
+                        }
+                        .padding(.top, 8)
                     }
-                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    List(viewModel.users) { user in
+                        NavigationLink(destination: UserDetailView(user: user)) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("\(user.name.firstname) \(user.name.lastname)")
+                                    .font(.headline)
+                                Text(user.username)
+                                    .font(.subheadline)
+                                    .foregroundColor(.gray)
+                                Text(user.email)
+                                    .font(.subheadline)
+                                    .foregroundColor(.blue)
+                            }
+                            .padding(.vertical, 8)
+                        }
+                    }
                 }
             }
             .navigationTitle("Users")
